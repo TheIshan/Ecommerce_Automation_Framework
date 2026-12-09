@@ -1,57 +1,120 @@
-
 # E-commerce Automation Framework
 
-## Project Overview
-An automated testing framework for the SauceDemo
-e-commerce application using Python, Selenium WebDriver
-and Pytest.
+A Python-based e-commerce test automation framework built using Selenium WebDriver and Pytest, following the Page Object Model (POM) design pattern.
 
 ## Tech Stack
+
 - Python
 - Selenium WebDriver
 - Pytest
-- Pytest HTML
+- Pytest-HTML
 - Page Object Model (POM)
 
-## Features
+## Key Features
+
 - Login test automation
-- Add to cart testing
+- Add-to-cart functionality testing
 - Cart validation
-- Checkout flow testing
-- Data-driven testing
-- Pytest fixtures
+- End-to-end checkout testing
+- Data-driven testing using Pytest parameterization
+- Reusable Pytest fixtures
 - Configuration management
 - Logging
-- Screenshots on test failure
+- Automatic screenshots on test failure
 - HTML test reports
-- Cross-browser execution
+- Cross-browser execution (Chrome, Firefox, Edge)
+
+## Project Structure
+
+```text
+Ecommerce_Automation_Framework/
+│
+├── demos/
+├── pages/
+├── test_data/
+├── tests/
+├── utilities/
+│
+├── config.py
+├── conftest.py
+├── main.py
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
 ## Installation
 
-1. Clone the repository.
-2. Create a virtual environment.
-3. Install dependencies:
+Clone the repository:
 
-   pip install -r requirements.txt
+```bash
+git clone https://github.com/TheIshan/Ecommerce_Automation_Framework.git
+```
 
-## Run Tests
+Navigate to the project directory:
 
-Run all tests:
+```bash
+cd Ecommerce_Automation_Framework
+```
 
-   pytest -v
+Create and activate a virtual environment (Windows):
 
-Run with Chrome:
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+```
 
-   pytest -v --browser chrome
+Install dependencies:
 
-Run with Firefox:
+```powershell
+python -m pip install -r requirements.txt
+```
 
-   pytest -v --browser firefox
+## Running Tests
 
-Run with Edge:
+Run all tests using Chrome (default):
 
-   pytest -v --browser edge
+```bash
+pytest -v
+```
 
-Generate HTML report:
+Run tests on specific browsers:
 
-   pytest -v --html=reports/report.html --self-contained-html
+```bash
+pytest -v --browser chrome
+pytest -v --browser firefox
+pytest -v --browser edge
+```
+
+## HTML Test Reports
+
+Create the reports directory:
+
+```powershell
+New-Item -ItemType Directory -Force reports
+```
+
+Generate a browser-specific HTML report:
+
+```bash
+pytest -v --browser chrome --html=reports/chrome_report.html --self-contained-html
+```
+
+## Test Execution Results
+
+| Browser | Result |
+|---|---|
+| Chrome | 6 Passed |
+| Firefox | 6 Passed |
+| Microsoft Edge | 6 Passed |
+| **Total** | **18 Successful Test Executions** |
+
+## Application Under Test
+
+[SauceDemo](https://www.saucedemo.com/)
+
+## Author
+
+Ishan
+
+GitHub: https://github.com/TheIshan
